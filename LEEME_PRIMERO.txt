@@ -1,0 +1,269 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║            🚀 PROYECTO CI/CD - EXAMEN FINAL - INSTITUTO YAVIRAC              ║
+║                                                                              ║
+║                           Pamela Pilataxi                                    ║
+║                      Desarrollo de Software 2024-2025                        ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  📚 ORDEN DE LECTURA RECOMENDADO                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1️⃣  RESUMEN_EJECUTIVO.txt (EMPEZAR AQUÍ) .......................... 5 minutos
+    → Vista general del proyecto y requisitos
+
+2️⃣  GUIA_PASO_A_PASO.md .......................................... 15 minutos
+    → Tutorial completo de implementación
+
+3️⃣  NOTAS_IMPORTANTES.md ......................................... 10 minutos
+    → Puntos críticos y errores comunes a evitar
+
+4️⃣  CHECKLIST_EXAMEN.md .......................................... Durante examen
+    → Checklist imprimible para seguir durante el examen
+
+5️⃣  COMANDOS_RAPIDOS.md .......................................... Referencia
+    → Comandos listos para copiar y pegar
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  📦 CONTENIDO DEL PAQUETE                                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+CÓDIGO DE LA APLICACIÓN:
+  ✓ app.py                    - Aplicación Flask con chatbot IA
+  ✓ test_app.py               - Tests automatizados
+  ✓ requirements.txt          - Dependencias Python
+
+CONFIGURACIÓN DOCKER:
+  ✓ Dockerfile                - Imagen de la aplicación
+  ✓ .dockerignore             - Optimización de build
+  ✓ pilataxi-stack.yml       - Stack para Docker Swarm
+
+PIPELINE CI/CD:
+  ✓ .github/workflows/ci-cd.yml - GitHub Actions workflow
+
+INFRAESTRUCTURA:
+  ✓ setup-vps.sh              - Script de configuración del servidor
+
+DOCUMENTACIÓN:
+  ✓ README.md                 - Documentación técnica completa
+  ✓ GUIA_PASO_A_PASO.md      - Tutorial detallado
+  ✓ COMANDOS_RAPIDOS.md      - Referencia de comandos
+  ✓ NOTAS_IMPORTANTES.md     - Puntos críticos
+  ✓ CHECKLIST_EXAMEN.md      - Checklist imprimible
+  ✓ RESUMEN_EJECUTIVO.txt    - Resumen del proyecto
+  ✓ LEEME_PRIMERO.txt        - Este archivo
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  ⚡ INICIO RÁPIDO (PARA IMPACIENTES)                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Si tienes prisa y quieres empezar YA:
+
+1. Abre: RESUMEN_EJECUTIVO.txt
+2. Lee la sección "INICIO RÁPIDO (5 PASOS)"
+3. Sigue los comandos exactamente como aparecen
+4. Usa COMANDOS_RAPIDOS.md como referencia
+
+⚠️  ADVERTENCIA: Aunque puedes empezar rápido, se RECOMIENDA leer toda la
+    documentación primero para entender el proyecto completo.
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🎯 REQUISITOS DEL EXAMEN                                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+ANTES DE EMPEZAR NECESITAS:
+  □ Cuenta de GitHub
+  □ Acceso a un servidor VPS (Linux)
+  □ Acceso SSH al VPS
+  □ Permisos para configurar DNS en byronrm.com
+  □ Git instalado localmente
+  □ Editor de texto (VS Code, Sublime, etc.)
+
+DURANTE EL EXAMEN DEBES:
+  □ Crear repositorio con rama "pilataxi"
+  □ Implementar aplicación Flask con IA
+  □ Configurar pipeline CI/CD
+  □ Publicar imagen en GitHub Packages
+  □ Desplegar automáticamente en VPS
+  □ Configurar subdominio pilataxi.byronrm.com
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  ✅ CRITERIOS DE EVALUACIÓN                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Criterio 1: Git y Repositorio ............................ 1 punto (10%)
+Criterio 2: Imagen en GHCR ............................... 2 puntos (20%)
+Criterio 3: Pipeline CI .................................. 1 punto (10%)
+Criterio 4: Pipeline CD .................................. 6 puntos (60%)
+                                                         ──────────────
+                                                         10 puntos (100%)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🚨 PUNTOS CRÍTICOS - ¡MUCHA ATENCIÓN!                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1. RAMA: Debe llamarse exactamente "pilataxi" (tu segundo apellido)
+2. IMAGEN: Debe llamarse "pilataxi:1.0.5"
+3. PACKAGES: Usar GitHub Packages (GHCR), NO artifacts
+4. STACK: Usar Docker Stack (Swarm), NO docker-compose
+5. SUBDOMINIO: pilataxi.byronrm.com
+6. AUTOMATIZACIÓN: Despliegue 100% automático (0 o 6 puntos)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  ⏰ TIEMPO ESTIMADO                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Lectura de documentación .................... 30 minutos
+Configuración inicial ....................... 15 minutos
+Setup de GitHub ............................. 10 minutos
+Setup de VPS ................................ 20 minutos
+Configuración DNS ........................... 5 minutos
+Primer despliegue ........................... 15 minutos
+Verificación y pruebas ...................... 15 minutos
+Captura de evidencias ....................... 10 minutos
+                                              ───────────
+TOTAL ....................................... 120 minutos (2 horas)
+
++ Tiempo de propagación DNS: 5 min - 24 hrs (variable)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  💡 CONSEJOS IMPORTANTES                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+✓ LEE toda la documentación ANTES de empezar
+✓ IMPRIME el CHECKLIST_EXAMEN.md para seguir durante el examen
+✓ VERIFICA cada paso antes de continuar al siguiente
+✓ TOMA screenshots de TODOS los pasos importantes
+✓ PRUEBA localmente antes de desplegar
+✓ MONITOREA el pipeline en GitHub Actions en tiempo real
+✓ GUARDA los logs si algo falla
+✓ MANTÉN calma - toda la información está aquí
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🛠️ TECNOLOGÍAS DEL PROYECTO                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+• Flask 3.0.0 ........................... Framework web Python
+• Docker ............................... Containerización
+• Docker Swarm ......................... Orquestación de contenedores
+• GitHub Actions ....................... Pipeline CI/CD
+• GitHub Container Registry (GHCR) ..... Registry de imágenes
+• Traefik .............................. Reverse proxy
+• Let's Encrypt ........................ Certificados SSL automáticos
+• pytest ............................... Framework de testing
+• Python 3.11 .......................... Lenguaje de programación
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  📞 AYUDA Y SOPORTE                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+PROBLEMA                           SOLUCIÓN
+────────────────────────────────────────────────────────────────────────────
+Tests fallan                       Ver: GUIA_PASO_A_PASO.md → Troubleshooting
+Pipeline falla                     Ver: NOTAS_IMPORTANTES.md → Errores comunes
+DNS no resuelve                    Esperar o verificar configuración
+VPS no accesible                   Verificar SSH y secrets en GitHub
+Imagen no se publica               Verificar permisos de GitHub Actions
+
+Para TODOS los problemas, consulta primero:
+→ GUIA_PASO_A_PASO.md (sección "SOLUCIÓN DE PROBLEMAS")
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  📊 ESTRUCTURA DEL PROYECTO                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+examen-cicd-pilataxi/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml          ← Pipeline CI/CD
+├── app.py                     ← Aplicación Flask
+├── test_app.py                ← Tests
+├── requirements.txt           ← Dependencias
+├── Dockerfile                 ← Imagen Docker
+├── pilataxi-stack.yml        ← Docker Swarm stack
+├── setup-vps.sh              ← Script setup VPS
+├── .dockerignore
+├── .gitignore
+└── [documentación...]
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🎓 FLUJO DEL PROYECTO                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+   DESARROLLADOR                         Hace cambios en código
+         ↓
+   git push origin pilataxi              Push a rama pilataxi
+         ↓
+   GITHUB ACTIONS                         Pipeline se activa
+         ├─→ Stage 1: Test                Ejecuta pytest
+         ├─→ Stage 2: Build & Push        Construye y publica imagen
+         └─→ Stage 3: Deploy              Despliega en VPS
+         ↓
+   VPS (DOCKER SWARM)                     Actualiza servicios
+         ├─→ Pull nueva imagen
+         ├─→ Actualiza stack
+         └─→ 2 réplicas corriendo
+         ↓
+   TRAEFIK                                Gestiona tráfico
+         ├─→ SSL/HTTPS automático
+         └─→ Routing a pilataxi.byronrm.com
+         ↓
+   USUARIO FINAL                          Accede a la aplicación
+         └─→ https://pilataxi.byronrm.com
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  ✨ MENSAJE FINAL                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Pamela,
+
+Este proyecto representa la culminación de todo lo que has aprendido en
+DevOps durante el curso. Has demostrado habilidades en:
+
+  • Control de versiones con Git
+  • Contenedorización con Docker
+  • Orquestación con Docker Swarm
+  • Automatización con CI/CD
+  • Infraestructura como código
+  • Testing automatizado
+
+Todo el código está listo. Toda la documentación está completa.
+Solo necesitas seguir los pasos con calma y confianza.
+
+¡Vas a hacerlo excelente! 🚀
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🚦 PRÓXIMOS PASOS                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1. ✓ Has leído este archivo
+2. → AHORA LEE: RESUMEN_EJECUTIVO.txt
+3. → DESPUÉS LEE: GUIA_PASO_A_PASO.md
+4. → REVISA: NOTAS_IMPORTANTES.md
+5. → IMPRIME: CHECKLIST_EXAMEN.md
+6. → ¡COMIENZA EL EXAMEN!
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                        ¡ÉXITO EN TU EXAMEN! 🎉                               ║
+║                                                                              ║
+║                    Instituto Yavirac - Noviembre 2025                        ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝

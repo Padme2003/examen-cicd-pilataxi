@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  pilataxi-app:
+    image: ghcr.io/${GITHUB_USERNAME}/pilataxi:1.0.5
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - PYTHONUNBUFFERED=1
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+      rollback_config:
+        parallelism: 1
+        delay: 10s
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.pilataxi.rule=Host(`pilataxi.byronrm.com`)"
+        - "traefik.http.routers.pilataxi.entrypoints=websecure"
+        - "traefik.http.routers.pilataxi.tls.certresolver=letsencrypt"
+        - "traefik.http.services.pilataxi.loadbalancer.server.port=5000"
+    networks:
+      - traefik-public
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  traefik-public:
+    external: true

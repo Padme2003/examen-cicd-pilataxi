@@ -1,0 +1,177 @@
+================================================================================
+  ✅ ACTUALIZACIÓN: PUERTO SSH 1987 CONFIGURADO
+================================================================================
+
+Se ha actualizado el proyecto completo para usar el puerto SSH 1987 en lugar
+del puerto 22 estándar.
+
+================================================================================
+📝 ARCHIVOS ACTUALIZADOS
+================================================================================
+
+1. .github/workflows/ci-cd.yml
+   ✓ Puerto 1987 configurado directamente en el workflow
+   ✓ Ya NO requiere el secret VPS_PORT
+   ✓ Conexión SSH usa: port: 1987
+
+2. README.md
+   ✓ Documentación actualizada
+   ✓ Tabla de secrets solo muestra 3 secrets (sin VPS_PORT)
+   ✓ Nota agregada sobre puerto 1987
+
+3. GUIA_PASO_A_PASO.md
+   ✓ Todos los comandos ssh actualizados: ssh -p 1987
+   ✓ Todos los comandos scp actualizados: scp -P 1987
+   ✓ Sección de secrets actualizada (3 secrets, no 4)
+   ✓ Troubleshooting actualizado
+
+4. setup-vps.sh
+   ✓ Firewall configurado para puerto 1987
+   ✓ Instrucciones actualizadas
+   ✓ Nota sobre puerto en GitHub secrets
+
+5. COMANDOS_RAPIDOS.md
+   ✓ Todos los comandos SSH con -p 1987
+   ✓ Todos los comandos SCP con -P 1987
+   ✓ Verificación de puertos actualizada
+   ✓ Checklist de secrets actualizado (3 secrets)
+
+6. NOTAS_IMPORTANTES.md
+   ✓ Checklist de GitHub actualizado
+   ✓ Referencias a 3 secrets en lugar de 4
+
+7. CHECKLIST_EXAMEN.md
+   ✓ Información del VPS actualizada (puerto 1987)
+   ✓ Todos los comandos SSH actualizados
+   ✓ Secrets section actualizada (3 secrets)
+   ✓ Nota sobre puerto en workflow
+
+8. RESUMEN_EJECUTIVO.txt
+   ✓ Paso 3 y 4 actualizados
+   ✓ Comandos de verificación actualizados
+   ✓ Referencias al puerto corregidas
+
+================================================================================
+🎯 CAMBIOS CLAVE A RECORDAR
+================================================================================
+
+ANTES (Puerto 22):
+  • Se necesitaban 4 secrets en GitHub
+  • VPS_PORT era un secret con valor "22"
+  • Comandos: ssh usuario@IP-VPS
+  • Firewall permitía puerto 22
+
+AHORA (Puerto 1987):
+  • Solo se necesitan 3 secrets en GitHub:
+    - VPS_HOST
+    - VPS_USERNAME  
+    - VPS_SSH_KEY
+  • El puerto 1987 está HARDCODED en el workflow
+  • Comandos: ssh -p 1987 usuario@IP-VPS
+  • SCP: scp -P 1987 archivo usuario@IP-VPS:/ruta/
+  • Firewall permite puerto 1987
+
+================================================================================
+✅ CONFIGURACIÓN DE SECRETS EN GITHUB
+================================================================================
+
+Ve a: Settings → Secrets and variables → Actions
+
+Solo necesitas crear 3 secrets:
+
+1. VPS_HOST
+   Valor: La IP de tu VPS (ejemplo: 123.45.67.89)
+
+2. VPS_USERNAME
+   Valor: Tu usuario SSH (ejemplo: root o ubuntu)
+
+3. VPS_SSH_KEY
+   Valor: El contenido COMPLETO de tu clave privada SSH
+   (desde -----BEGIN hasta -----END)
+
+¡YA NO NECESITAS crear VPS_PORT!
+El puerto 1987 está configurado directamente en el archivo del workflow.
+
+================================================================================
+🔍 VERIFICACIÓN DEL PUERTO
+================================================================================
+
+Para verificar que el puerto 1987 está abierto y funcionando:
+
+1. Verifica que puedes conectarte:
+   ssh -p 1987 usuario@IP-VPS
+
+2. Verifica que el puerto está abierto:
+   nc -zv IP-VPS 1987
+
+3. Si falla, verifica el firewall en el VPS:
+   sudo ufw status
+   
+   Debería mostrar:
+   1987/tcp                   ALLOW       Anywhere
+
+================================================================================
+📋 COMANDOS ACTUALIZADOS MÁS USADOS
+================================================================================
+
+# Conectar al VPS
+ssh -p 1987 usuario@IP-VPS
+
+# Copiar archivos al VPS
+scp -P 1987 archivo.txt usuario@IP-VPS:/ruta/destino/
+
+# Copiar el script de setup
+scp -P 1987 setup-vps.sh usuario@IP-VPS:~/
+
+# Copiar el stack file
+scp -P 1987 pilataxi-stack.yml usuario@IP-VPS:/opt/stacks/
+
+# Ejecutar comando remoto
+ssh -p 1987 usuario@IP-VPS "docker service ls"
+
+# Verificar conectividad
+ssh -v -p 1987 usuario@IP-VPS
+
+# Verificar puerto abierto
+nc -zv IP-VPS 1987
+
+================================================================================
+🚨 IMPORTANTE: DIFERENCIA ENTRE -p Y -P
+================================================================================
+
+SSH usa "-p" (minúscula):
+  ssh -p 1987 usuario@IP-VPS
+
+SCP usa "-P" (MAYÚSCULA):
+  scp -P 1987 archivo usuario@IP-VPS:/ruta/
+
+¡No los confundas! SSH = -p (minúscula), SCP = -P (MAYÚSCULA)
+
+================================================================================
+🔧 SI NECESITAS CAMBIAR EL PUERTO EN EL FUTURO
+================================================================================
+
+Si en algún momento necesitas usar un puerto diferente:
+
+1. Editar: .github/workflows/ci-cd.yml
+   Línea: port: 1987
+   Cambiar a: port: TU_NUEVO_PUERTO
+
+2. Editar: setup-vps.sh
+   Línea: ufw allow 1987/tcp
+   Cambiar a: ufw allow TU_NUEVO_PUERTO/tcp
+
+3. Actualizar todos los comandos en la documentación
+
+================================================================================
+✅ TODO LISTO PARA EL EXAMEN
+================================================================================
+
+El proyecto está completamente actualizado y listo para usar con el puerto
+SSH 1987. Todos los archivos y comandos han sido verificados y actualizados.
+
+Solo sigue las guías como están escritas y todo funcionará correctamente.
+
+¡Mucho éxito en tu examen! 🚀
+
+================================================================================
